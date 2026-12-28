@@ -6,8 +6,6 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install --yes \
     git python3-venv python3-setuptools python3-pyasyncore python3-pip python3-dev build-essential moreutils
 
-ADD https://api.github.com/repos/wiedehopf/mlat-client/git/refs/heads/master version.txt
-
 RUN git clone https://github.com/wiedehopf/mlat-client && \
     cd mlat-client && \
     pip install --use-pep517 --break-system-packages . && \

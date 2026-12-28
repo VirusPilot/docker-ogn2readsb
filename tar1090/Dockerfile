@@ -4,8 +4,6 @@ WORKDIR /app
 RUN apt-get update && apt-get install --yes \
     lighttpd media-types iproute2 curl
 
-ADD https://api.github.com/repos/wiedehopf/tar1090/git/refs/heads/master version.txt
-
 ADD https://github.com/wiedehopf/tar1090/raw/master/install.sh install.sh
 
 RUN chmod +x install.sh && ./install.sh /tmp/readsb

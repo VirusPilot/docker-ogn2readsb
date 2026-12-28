@@ -6,8 +6,6 @@ RUN apt-get update && apt-get install --yes \
 
 RUN pip install --break-system-packages ogn-client
 
-ADD https://api.github.com/repos/b3nn0/ogn2dump1090/git/refs/heads/master version.txt
-
 RUN git clone https://github.com/b3nn0/ogn2dump1090
 COPY ogn2dump1090_config.py /app/
 

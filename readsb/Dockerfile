@@ -11,4 +11,4 @@ RUN \
     cp readsb /usr/local/bin && \
     rm -r /app/readsb
 
-CMD ["bash", "-c", "rtl_biast -b ${SDR_1090_BIAS_T_ENABLE} && readsb --lat ${STATION_LAT} --lon ${STATION_LON} ${RECEIVER_OPTIONS} --device ${SDR_1090_SERIAL} --ppm ${SDR_1090_PPM} ${DECODER_OPTIONS} ${NET_OPTIONS} ${JSON_OPTIONS} ${FEEDER_1} ${FEEDER_2} ${FEEDER_3} ${FEEDER_4}"]
+CMD ["bash", "-c", "rtl_biast -d \"${SDR_1090_SERIAL:?SDR_1090_SERIAL is required}\" -b ${SDR_1090_BIAS_T_ENABLE} && readsb --lat ${STATION_LAT} --lon ${STATION_LON} ${RECEIVER_OPTIONS} --device \"${SDR_1090_SERIAL}\" --ppm ${SDR_1090_PPM} ${DECODER_OPTIONS} ${NET_OPTIONS} ${JSON_OPTIONS} ${FEEDER_1} ${FEEDER_2} ${FEEDER_3} ${FEEDER_4}"]
